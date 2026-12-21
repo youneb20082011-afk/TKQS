@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentes Kaidal Les Quatre Saisons — Tentes, Bâches, Stores & Pergolas à Rabat</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0a1c46',
+              800: '#0f2964',
+              700: '#133172',
+              600: '#1b4294',
+            },
+            brandOrange: {
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hero-bg {
+      background-image: linear-gradient(105deg, rgba(15, 41, 100, 0.92) 0%, rgba(15, 41, 100, 0.78) 52%, rgba(10, 28, 70, 0.55) 100%),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+    .portfolio-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+    }
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); border-color: #e2e8f0; }
+      50% { box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.35); border-color: #f97316; }
+    }
+    .select-highlight {
+      animation: highlightPulse 0.9s ease-in-out 2;
+    }
+    .modal-backdrop {
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold shadow-2xl border border-white/10 transition-all">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+    </svg>
+    <span id="toast-message">Copié !</span>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#accueil" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-navy-800 flex items-center justify-center text-white font-black text-xl shadow-md group-hover:bg-navy-700 transition">
+            TK
+          </div>
+          <div class="leading-tight">
+            <span class="block text-lg font-extrabold tracking-tight text-navy-800">TENTES KAIDAL</span>
+            <span class="block text-[10px] font-semibold tracking-widest uppercase text-orange-500">Les Quatre Saisons</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#accueil" class="hover:text-navy-800 transition">Accueil</a>
+          <a href="#services" class="hover:text-navy-800 transition">Services</a>
+          <a href="#realisations" class="hover:text-navy-800 transition">Réalisations</a>
+          <a href="#apropos" class="hover:text-navy-800 transition">À propos</a>
+          <a href="#contact" class="hover:text-navy-800 transition">Contact</a>
+        </nav>
+
+        <!-- Right CTA Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button type="button" data-open-whatsapp class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 border-emerald-500 text-emerald-600 font-semibold text-sm hover:bg-emerald-50 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+            WhatsApp
+          </button>
+          <button type="button" data-scroll-devis class="inline-flex items-center px-5 py-2.5 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-semibold text-sm shadow-md shadow-orange-500/25 transition cursor-pointer">
+            Demander un devis
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" id="mobile-menu-btn" aria-label="Ouvrir le menu" class="lg:hidden p-2 rounded-lg text-navy-800 hover:bg-slate-100 cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-3 shadow-lg">
+      <a href="#accueil" class="block py-2 text-slate-700 font-medium hover:text-orange-500">Accueil</a>
+      <a href="#services" class="block py-2 text-slate-700 font-medium hover:text-orange-500">Services</a>
+      <a href="#realisations" class="block py-2 text-slate-700 font-medium hover:text-orange-500">Réalisations</a>
+      <a href="#apropos" class="block py-2 text-slate-700 font-medium hover:text-orange-500">À propos</a>
+      <a href="#contact" class="block py-2 text-slate-700 font-medium hover:text-orange-500">Contact</a>
+      <div class="flex flex-col gap-2 pt-2">
+        <button type="button" data-open-whatsapp class="text-center px-4 py-2.5 rounded-xl border-2 border-emerald-500 text-emerald-600 font-semibold text-sm cursor-pointer">WhatsApp</button>
+        <button type="button" data-scroll-devis class="text-center px-5 py-2.5 rounded-xl bg-brandOrange-500 text-white font-semibold text-sm cursor-pointer">Demander un devis</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="accueil" class="relative hero-bg pt-16 pb-32 sm:pt-24 sm:pb-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-orange-300 text-xs sm:text-sm font-medium mb-6">
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+          Expert en tentes &amp; bâches au Maroc
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
+          Tentes Kaidal, expert en <span class="text-orange-500">tentes, bâches</span> et solutions extérieures
+        </h1>
+        <p class="mt-6 text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl">
+          Fabrication, vente et installation sur mesure pour particuliers et professionnels à Rabat et partout au Maroc. Transformez vos espaces extérieurs avec élégance et durabilité.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <button type="button" data-scroll-devis class="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold text-base shadow-xl shadow-orange-500/30 transition cursor-pointer">
+            Obtenir un devis gratuit
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+          <a href="#services" class="inline-flex items-center px-7 py-4 rounded-xl bg-slate-900/60 hover:bg-slate-900/80 border border-white/25 text-white font-semibold text-base backdrop-blur-sm transition">
+            Voir nos services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Overlapping Feature Cards (Click scrolls to #pourquoi-nous) -->
+  <div class="relative z-20 -mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="#pourquoi-nous" class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 hover:border-orange-300 flex items-start gap-4 transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-navy-800">Qualité Premium</h3>
+          <p class="mt-1 text-sm text-slate-600">Toiles haute résistance conçues pour le soleil, le vent et les intempéries au Maroc.</p>
+        </div>
+      </a>
+
+      <a href="#pourquoi-nous" class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 hover:border-orange-300 flex items-start gap-4 transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-navy-800">Sur Mesure</h3>
+          <p class="mt-1 text-sm text-slate-600">Confection 100% personnalisée dans nos ateliers selon vos dimensions et coloris.</p>
+        </div>
+      </a>
+
+      <a href="#pourquoi-nous" class="bg-white rounded-2xl p-6 shadow-xl border border-slate-100 hover:border-orange-300 flex items-start gap-4 transition transform hover:-translate-y-1">
+        <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-navy-800">Installation Pro</h3>
+          <p class="mt-1 text-sm text-slate-600">Équipes qualifiées garantissant une pose propre, sécurisée et durable partout au Maroc.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="apropos" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left Photo + Overlapping Badge -->
+        <div class="relative">
+          <div class="rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] bg-slate-100">
+            <img
+              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
+              alt="Aménagement extérieur moderne Tentes Kaidal"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f2964/ffffff?text=Tentes+Kaidal';"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="absolute -bottom-6 -right-4 sm:right-6 bg-white rounded-2xl p-6 shadow-2xl border border-slate-100 max-w-[240px]">
+            <div class="text-4xl font-black text-navy-800">15+</div>
+            <p class="mt-1 text-sm font-medium text-slate-600 leading-snug">
+              Années d'expertise au service de vos projets
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Content -->
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-orange-500">À PROPOS DE NOUS</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-800 leading-tight">
+            Tentes Kaidal Les Quatre Saisons : L'excellence marocaine dans l'aménagement extérieur
+          </h2>
+          <p class="mt-5 text-slate-600 leading-relaxed">
+            Spécialistes de la confection de tentes, bâches sur mesure, stores et pergolas au Maroc, nous accompagnons les particuliers, hôtels, cafés, restaurants et entreprises dans la valorisation de leurs espaces extérieurs. Notre priorité : allier esthétique, robustesse et finitions irréprochables.
+          </p>
+
+          <ul class="mt-8 space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-slate-700 font-medium">Savoir-faire artisanal et technologies de pointe</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-slate-700 font-medium">Matériaux premium sélectionnés pour le climat marocain</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-slate-700 font-medium">Fabrication 100% sur mesure dans nos ateliers</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-slate-700 font-medium">Équipe d'installateurs professionnels qualifiés</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              <span class="text-slate-700 font-medium">Accompagnement personnalisé de A à Z</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section (12 Interactive Cards) -->
+  <section id="services" class="py-20 sm:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-orange-500">NOS SERVICES</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-800">Des solutions complètes pour vos extérieurs</h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg">
+          Cliquez sur un service pour pré-remplir automatiquement votre demande de devis gratuit.
+        </p>
+      </div>
+
+      <div id="services-grid" class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Service cards injected dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section (Full-Width Navy Blue) -->
+  <section id="pourquoi-nous" class="py-20 sm:py-28 bg-navy-800 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-orange-400">POURQUOI NOUS CHOISIR</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold">L'engagement Tentes Kaidal</h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-navy-700/60 border border-white/10 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-brandOrange-500 text-white font-extrabold flex items-center justify-center text-lg shadow-lg">1</div>
+          <h3 class="mt-5 text-xl font-bold">Fabrication sur mesure</h3>
+          <p class="mt-2 text-slate-300 text-sm leading-relaxed">Chaque projet est unique. Nous adaptons les dimensions, structures et toiles à votre espace.</p>
+        </div>
+        <div class="bg-navy-700/60 border border-white/10 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-brandOrange-500 text-white font-extrabold flex items-center justify-center text-lg shadow-lg">2</div>
+          <h3 class="mt-5 text-xl font-bold">Matériaux de qualité</h3>
+          <p class="mt-2 text-slate-300 text-sm leading-relaxed">Sélection rigoureuse de bâches PVC, acryliques et armatures anti-corrosion pour une longue durée de vie.</p>
+        </div>
+        <div class="bg-navy-700/60 border border-white/10 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-brandOrange-500 text-white font-extrabold flex items-center justify-center text-lg shadow-lg">3</div>
+          <h3 class="mt-5 text-xl font-bold">Installation professionnelle</h3>
+          <p class="mt-2 text-slate-300 text-sm leading-relaxed">Pose réalisée par nos techniciens expérimentés dans le respect des normes de sécurité.</p>
+        </div>
+        <div class="bg-navy-700/60 border border-white/10 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-brandOrange-500 text-white font-extrabold flex items-center justify-center text-lg shadow-lg">4</div>
+          <h3 class="mt-5 text-xl font-bold">Respect des délais</h3>
+          <p class="mt-2 text-slate-300 text-sm leading-relaxed">Organisation rigoureuse de la production à la livraison pour respecter vos échéances.</p>
+        </div>
+        <div class="bg-navy-700/60 border border-white/10 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-brandOrange-500 text-white font-extrabold flex items-center justify-center text-lg shadow-lg">5</div>
+          <h3 class="mt-5 text-xl font-bold">Conseils personnalisés</h3>
+          <p class="mt-2 text-slate-300 text-sm leading-relaxed">Accompagnement technique et esthétique pour choisir la meilleure solution d'ombrage.</p>
+        </div>
+        <div class="bg-navy-700/60 border border-white/10 rounded-2xl p-7">
+          <div class="w-11 h-11 rounded-full bg-brandOrange-500 text-white font-extrabold flex items-center justify-center text-lg shadow-lg">6</div>
+          <h3 class="mt-5 text-xl font-bold">Devis gratuit</h3>
+          <p class="mt-2 text-slate-300 text-sm leading-relaxed">Étude transparente et estimation détaillée sans engagement avant le lancement des travaux.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / Réalisations Section -->
+  <section id="realisations" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-orange-500">NOS RÉALISATIONS</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-800">Inspirations et projets récents</h2>
+          <p class="mt-2 text-sm text-slate-500">Cliquez sur un projet pour voir les détails en grand format.</p>
+        </div>
+
+        <!-- Filter Pills -->
+        <div id="portfolio-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-navy-800 text-white transition cursor-pointer">Tous</button>
+          <button type="button" data-filter="tentes" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Tentes &amp; Bâches</button>
+          <button type="button" data-filter="stores" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Stores</button>
+          <button type="button" data-filter="pergolas" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Pergolas</button>
+        </div>
+      </div>
+
+      <div id="portfolio-grid" class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Project cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-8 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-navy-800 rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden shadow-2xl">
+        <div class="relative z-10 max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">Vous avez un projet similaire en tête ?</h2>
+          <p class="mt-4 text-slate-200 text-base sm:text-lg">
+            Discutez avec notre équipe technique pour une étude personnalisée et un devis gratuit adapté à vos besoins.
+          </p>
+          <button type="button" data-scroll-devis class="mt-8 inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold shadow-lg shadow-orange-500/30 transition cursor-pointer">
+            Discuter de mon projet
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-20 sm:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-orange-500">TÉMOIGNAGES</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-800">Ce que nos clients disent de nous</h2>
+      </div>
+
+      <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+          <div class="flex gap-1 text-orange-500 mb-4">★★★★★</div>
+          <p class="text-slate-600 italic leading-relaxed">
+            « Travail impeccable pour la terrasse de notre café à Rabat. La bâche sur mesure est très résistante et le rendu est magnifique. »
+          </p>
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <div class="font-bold text-navy-800">Karim B.</div>
+            <div class="text-xs text-slate-500">Gérant de café — Rabat</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+          <div class="flex gap-1 text-orange-500 mb-4">★★★★★</div>
+          <p class="text-slate-600 italic leading-relaxed">
+            « Équipe ponctuelle et très professionnelle. Ils ont installé notre pergola et nos stores extérieurs dans les délais annoncés. »
+          </p>
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <div class="font-bold text-navy-800">Nadia E.</div>
+            <div class="text-xs text-slate-500">Villa particulière — Casablanca</div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+          <div class="flex gap-1 text-orange-500 mb-4">★★★★★</div>
+          <p class="text-slate-600 italic leading-relaxed">
+            « Excellente qualité de toile pour nos tentes événementielles. Service client réactif et tarifs très corrects. Je recommande vivement ! »
+          </p>
+          <div class="mt-6 pt-5 border-t border-slate-100">
+            <div class="font-bold text-navy-800">Youssef M.</div>
+            <div class="text-xs text-slate-500">Agence événementielle — Tanger</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Request Form Section (#devis) -->
+  <section id="devis" class="py-20 sm:py-28 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-100 grid grid-cols-1 lg:grid-cols-5">
+        <!-- Left Navy Panel -->
+        <div class="lg:col-span-2 bg-navy-800 text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Demandez votre devis gratuit</h2>
+            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
+              Remplissez le formulaire ci-contre et notre équipe vous répondra rapidement avec une offre adaptée.
+            </p>
+
+            <div class="mt-8 space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-brandOrange-500 text-white font-bold flex items-center justify-center shrink-0">1</div>
+                <div>
+                  <h3 class="font-bold text-base">Étude de projet</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Analyse de vos dimensions et besoins techniques.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-brandOrange-500 text-white font-bold flex items-center justify-center shrink-0">2</div>
+                <div>
+                  <h3 class="font-bold text-base">Proposition chiffrée</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Devis clair et détaillé sans engagement.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-brandOrange-500 text-white font-bold flex items-center justify-center shrink-0">3</div>
+                <div>
+                  <h3 class="font-bold text-base">Réalisation</h3>
+                  <p class="text-xs text-slate-300 mt-0.5">Fabrication sur mesure et installation soignée.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10 pt-6 border-t border-white/15">
+            <div class="text-xs uppercase tracking-wider text-orange-400 font-bold">Besoin d'aide immédiate ?</div>
+            <a href="tel:+212661741057" class="mt-2 inline-flex items-center gap-2 text-2xl font-extrabold text-white hover:text-orange-400 transition">
+              0661741057
+            </a>
+          </div>
+        </div>
+
+        <!-- Right White Form Panel -->
+        <div class="lg:col-span-3 p-8 sm:p-10">
+          <!-- Form -->
+          <form id="quote-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="input-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nom complet *</label>
+                <input id="input-name" type="text" required placeholder="Votre nom et prénom" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+              </div>
+              <div>
+                <label for="input-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Téléphone *</label>
+                <input id="input-phone" type="tel" required placeholder="06 XX XX XX XX" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="input-email" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email *</label>
+                <input id="input-email" type="email" required placeholder="exemple@email.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+              </div>
+              <div>
+                <label for="input-city" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Ville</label>
+                <input id="input-city" type="text" placeholder="Ex: Rabat" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="service-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Type de service *</label>
+              <select id="service-select" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm transition">
+                <option value="">Sélectionnez un service</option>
+                <option value="Stores extérieurs">Stores extérieurs</option>
+                <option value="Stores intérieurs">Stores intérieurs</option>
+                <option value="Pergolas">Pergolas</option>
+                <option value="Parasols">Parasols</option>
+                <option value="Fermetures en verre">Fermetures en verre</option>
+                <option value="Toiles tendues">Toiles tendues</option>
+                <option value="Moustiquaires">Moustiquaires</option>
+                <option value="Abris de voiture">Abris de voiture</option>
+                <option value="Couvertures de piscine">Couvertures de piscine</option>
+                <option value="Housses de protection">Housses de protection</option>
+                <option value="Gammes de toile">Gammes de toile</option>
+                <option value="Motorisations">Motorisations</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="input-details" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Détails de votre projet</label>
+              <textarea id="input-details" rows="4" placeholder="Décrivez vos besoins (dimensions approximatives, coloris souhaité, lieu d'installation...)" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500 text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold text-base shadow-lg shadow-orange-500/25 transition cursor-pointer">
+              Envoyer ma demande
+            </button>
+            <p class="text-center text-xs text-slate-500 leading-relaxed">
+              Votre demande sera prête à être envoyée instantanément sur WhatsApp (<strong class="text-slate-700">0661741057</strong>) et par Email (<strong class="text-slate-700">youneb20082011@gmail.com</strong>).
+            </p>
+          </form>
+
+          <!-- Confirmation Card (shown after submit) -->
+          <div id="confirmation-card" class="hidden space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div>
+                <span id="confirm-ref" class="inline-block px-2.5 py-0.5 rounded-full bg-navy-800 text-white text-xs font-bold tracking-wider mb-1">#TK-0000</span>
+                <h3 class="text-2xl font-extrabold text-navy-800">Demande prête à envoyer !</h3>
+                <p class="text-sm text-slate-600 mt-1">Envoyez votre récapitulatif sur WhatsApp et/ou par Email en un clic.</p>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-2 text-sm text-slate-700" id="confirm-summary">
+              <!-- Summary injected by JS -->
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a id="confirm-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-md shadow-emerald-500/20 transition">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                Envoyer sur WhatsApp
+              </a>
+              <a id="confirm-mailto-btn" href="mailto:youneb20082011@gmail.com" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold text-sm shadow-md shadow-orange-500/20 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                Envoyer par Email
+              </a>
+            </div>
+
+            <button type="button" id="confirm-copy-btn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Copier le récapitulatif</span>
+            </button>
+
+            <button type="button" id="new-request-btn" class="w-full py-3 rounded-xl border-2 border-slate-200 hover:border-navy-800 text-navy-800 font-bold text-sm transition cursor-pointer">
+              Nouvelle demande
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (#contact) -->
+  <section id="contact" class="py-20 sm:py-28 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-orange-500">CONTACTEZ-NOUS</span>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-800">Prêt à transformer votre espace ?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-stretch">
+        <!-- Left Info Cards -->
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <a href="tel:+212661741057" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:border-orange-300 transition block">
+              <div class="text-xs font-bold uppercase text-slate-400">Téléphone</div>
+              <div class="mt-2 text-lg font-extrabold text-navy-800">0661741057</div>
+            </a>
+
+            <button type="button" data-open-whatsapp class="text-left bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:border-emerald-400 transition block cursor-pointer">
+              <div class="text-xs font-bold uppercase text-emerald-600">WhatsApp</div>
+              <div class="mt-2 text-lg font-extrabold text-navy-800">0661741057</div>
+              <div class="text-xs text-emerald-600 font-medium mt-0.5">Réponse rapide</div>
+            </button>
+
+            <a href="mailto:youneb20082011@gmail.com" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:border-orange-300 transition block sm:col-span-2">
+              <div class="text-xs font-bold uppercase text-slate-400">Email</div>
+              <div class="mt-2 text-base sm:text-lg font-extrabold text-navy-800 break-all">youneb20082011@gmail.com</div>
+            </a>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 sm:col-span-2">
+              <div class="text-xs font-bold uppercase text-slate-400">Horaires</div>
+              <div class="mt-2 text-sm font-semibold text-navy-800">Lun - Ven: 09h00 - 18h30 &nbsp;|&nbsp; Sam: 09h00 - 13h00</div>
+            </div>
+          </div>
+
+          <div class="bg-navy-800 text-white rounded-2xl p-6 shadow-md">
+            <div class="text-xs font-bold uppercase tracking-wider text-orange-400">Notre Adresse</div>
+            <div class="mt-2 text-lg font-bold">Avenue Al Kifah, Rabat, Maroc</div>
+            <p class="mt-1 text-sm text-slate-300">Intervention sur Rabat, Temara, Salé, Skhirat, Casablanca et partout au Maroc.</p>
+          </div>
+        </div>
+
+        <!-- Right Interactive Google Map Card -->
+        <div class="bg-white rounded-3xl p-2 shadow-xl border border-slate-100 relative overflow-hidden min-h-[380px]">
+          <iframe
+            title="Localisation Tentes Kaidal Les Quatre Saisons"
+            src="https://maps.google.com/maps?q=33.9904263,-6.8779618&z=15&output=embed"
+            class="w-full h-full min-h-[364px] rounded-2xl border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+
+          <!-- Floating Address Overlay Card -->
+          <div class="absolute bottom-5 left-5 right-5 sm:right-auto sm:max-w-xs bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-slate-100">
+            <h3 class="text-sm font-extrabold text-navy-800">Tentes Kaidal Les Quatre Saisons</h3>
+            <p class="mt-0.5 text-xs text-slate-600">Avenue Al Kifah, Rabat, Maroc</p>
+            <a
+              href="https://www.google.com/maps/dir//TENTES+KAIDAL+LES+QUATRE+SAISONS,+Av.+Al+Kifah,+Rabat/@33.9017728,-6.930432,13z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0xda76ddae07e11c1:0xac12241ceacb2098!2m2!1d-6.8779618!2d33.9904263?entry=ttu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              Ouvrir dans Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-900 text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="text-white font-extrabold text-lg">Tentes Kaidal Les Quatre Saisons</div>
+        <p class="text-xs text-slate-400 mt-1">Avenue Al Kifah, Rabat, Maroc &nbsp;|&nbsp; <a href="tel:+212661741057" class="hover:text-white">0661741057</a> &nbsp;|&nbsp; <a href="mailto:youneb20082011@gmail.com" class="hover:text-white">youneb20082011@gmail.com</a></p>
+        <p class="text-xs text-slate-500 mt-1">© 2026 Tentes Kaidal Les Quatre Saisons. Tous droits réservés.</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-sm">
+        <a href="#accueil" class="hover:text-white transition">Accueil</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#realisations" class="hover:text-white transition">Réalisations</a>
+        <a href="#apropos" class="hover:text-white transition">À propos</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Green WhatsApp Button (Opens Quick Contact Modal) -->
+  <button type="button" data-open-whatsapp aria-label="Contact rapide WhatsApp" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition transform hover:scale-110 cursor-pointer">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  </button>
+
+  <!-- Quick Contact Modal (Replaces external WhatsApp links) -->
+  <div id="whatsapp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-100 relative" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+      <button type="button" data-close-modal="whatsapp-modal" aria-label="Fermer" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+      </div>
+
+      <h3 id="wa-modal-title" class="text-2xl font-extrabold text-navy-800">Contact Rapide</h3>
+      <p class="text-sm text-slate-600 mt-1">Contactez Tentes Kaidal Les Quatre Saisons directement :</p>
+
+      <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-bold uppercase text-slate-400">Téléphone / WhatsApp</div>
+          <div class="text-xl font-extrabold text-navy-800 tracking-wide">0661741057</div>
+        </div>
+        <button type="button" id="wa-copy-btn" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold transition cursor-pointer shrink-0">
+          Copier le numéro
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-3">
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Téléphone / WhatsApp</div>
+            <div class="text-lg font-extrabold text-navy-800 tracking-wide">0661741057</div>
+          </div>
+          <button type="button" id="wa-copy-btn" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold transition cursor-pointer shrink-0">
+            Copier
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Email</div>
+            <div class="text-sm font-extrabold text-navy-800 truncate">youneb20082011@gmail.com</div>
+          </div>
+          <button type="button" id="email-copy-btn" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold transition cursor-pointer shrink-0">
+            Copier
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-2.5">
+        <a id="wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-md transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          Ouvrir WhatsApp
+        </a>
+        <a href="tel:+212661741057" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm shadow-md transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          Appeler 0661741057
+        </a>
+        <a href="mailto:youneb20082011@gmail.com" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold text-sm shadow-md transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Envoyer un Email
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Lightbox Modal -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm modal-backdrop">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <button type="button" data-close-modal="lightbox-modal" aria-label="Fermer" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-navy-800 shadow-lg flex items-center justify-center cursor-pointer transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="lightbox-tag" class="px-3 py-1 rounded-full bg-orange-100 text-orange-600 text-xs font-bold"></span>
+          <span id="lightbox-city" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold"></span>
+        </div>
+        <h3 id="lightbox-title" class="text-2xl font-extrabold text-navy-800"></h3>
+        <p id="lightbox-desc" class="mt-2 text-slate-600 text-sm leading-relaxed"></p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button type="button" id="lightbox-devis-btn" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold text-sm shadow-md transition cursor-pointer">
+            Demander un devis similaire
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+          <button type="button" data-close-modal="lightbox-modal" class="px-5 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            Fermer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Utility: Copy to clipboard with fallback for iFrame environments
+    function copyText(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Copié !');
+      } catch (e) {
+        showToast('Impossible de copier automatiquement.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Utility: Toast notification
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Utility: Scroll to #devis and focus Name input
+    function scrollToDevis(focusName = true) {
+      const devis = document.getElementById('devis');
+      devis.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (focusName) {
+        setTimeout(() => {
+          const nameInput = document.getElementById('input-name');
+          const form = document.getElementById('quote-form');
+          if (!form.classList.contains('hidden') && nameInput) {
+            nameInput.focus();
+          }
+        }, 600);
+      }
+    }
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Wire all [data-scroll-devis] buttons
+    document.querySelectorAll('[data-scroll-devis]').forEach(btn => {
+      btn.addEventListener('click', () => scrollToDevis(true));
+    });
+
+    // Modal Helpers
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Wire WhatsApp Quick Contact Modal triggers
+    document.querySelectorAll('[data-open-whatsapp]').forEach(btn => {
+      btn.addEventListener('click', () => openModal('whatsapp-modal'));
+    });
+
+    // Wire close modal buttons
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+
+    // Close modal on backdrop click
+    ['whatsapp-modal', 'lightbox-modal'].forEach(id => {
+      const modal = document.getElementById(id);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(id);
+      });
+    });
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('whatsapp-modal');
+        closeModal('lightbox-modal');
+      }
+    });
+
+    // Copy phone number inside Quick Contact Modal
+    document.getElementById('wa-copy-btn').addEventListener('click', function () {
+      copyText('0661741057', 'Numéro 0661741057 copié !');
+      const original = this.textContent;
+      this.textContent = 'Copié !';
+      setTimeout(() => { this.textContent = original; }, 2000);
+    });
+
+    // Copy email inside Quick Contact Modal
+    document.getElementById('email-copy-btn').addEventListener('click', function () {
+      copyText('youneb20082011@gmail.com', 'Email copié !');
+      const original = this.textContent;
+      this.textContent = 'Copié !';
+      setTimeout(() => { this.textContent = original; }, 2000);
+    });
+
+    // Helper: Build WhatsApp URL dynamically for 212661741057
+    function buildWhatsAppUrl(message) {
+      const base = 'https://' + 'wa.me/' + '212661741057';
+      return base + '?text=' + encodeURIComponent(message);
+    }
+
+    // Set direct WhatsApp link in Quick Contact Modal
+    document.getElementById('wa-direct-btn').href = buildWhatsAppUrl(
+      'Bonjour Tentes Kaidal Les Quatre Saisons, je souhaite avoir des informations et un devis.'
+    );
+
+    // 12 Services Data & Rendering
+    const services = [
+      { title: 'Stores extérieurs', desc: 'Protection solaire optimale pour vos terrasses et balcons avec des toiles haute résistance.' },
+      { title: 'Stores intérieurs', desc: 'Large gamme de stores vénitiens, enrouleurs et californiens pour votre confort intérieur.' },
+      { title: 'Pergolas', desc: 'Pergolas bioclimatiques et en aluminium pour créer un nouvel espace de vie extérieur.' },
+      { title: 'Parasols', desc: 'Parasols professionnels et géants pour cafés, restaurants et jardins privés.' },
+      { title: 'Fermetures en verre', desc: 'Rideaux de verre et parois coulissantes pour profiter de votre terrasse toute l’année.' },
+      { title: 'Toiles tendues', desc: 'Architecture textile moderne pour des zones d’ombrage design et efficaces.' },
+      { title: 'Moustiquaires', desc: 'Solutions sur mesure pour fenêtres et portes afin de vous protéger des insectes.' },
+      { title: 'Abris de voiture', desc: 'Structures robustes pour protéger vos véhicules des intempéries et du soleil.' },
+      { title: 'Couvertures de piscine', desc: 'Bâches de sécurité et couvertures thermiques pour l’entretien de votre bassin.' },
+      { title: 'Housses de protection', desc: 'Confection sur mesure de housses pour mobilier de jardin et équipements industriels.' },
+      { title: 'Gammes de toile', desc: 'Vaste choix de coloris et de textures (acrylique, PVC, micro-perforée) de haute qualité.' },
+      { title: 'Motorisations', desc: 'Automatisation de vos stores et pergolas avec les meilleures technologies du marché.' }
+    ];
+
+    const servicesGrid = document.getElementById('services-grid');
+    services.forEach(s => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = "text-left bg-white rounded-2xl p-6 shadow-sm hover:shadow-lg border border-slate-100 hover:border-orange-300 transition group cursor-pointer";
+      card.innerHTML = `
+        <div class="w-12 h-12 rounded-xl bg-blue-50 text-navy-800 group-hover:bg-orange-50 group-hover:text-orange-500 flex items-center justify-center mb-4 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-navy-800 group-hover:text-orange-600 transition">${s.title}</h3>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">${s.desc}</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-orange-500 opacity-0 group-hover:opacity-100 transition">
+          Demander un devis →
+        </span>
+      `;
+      card.addEventListener('click', () => {
+        // Ensure form is visible
+        document.getElementById('confirmation-card').classList.add('hidden');
+        document.getElementById('quote-form').classList.remove('hidden');
+
+        const select = document.getElementById('service-select');
+        select.value = s.title;
+        scrollToDevis(false);
+        setTimeout(() => {
+          select.classList.remove('select-highlight');
+          void select.offsetWidth;
+          select.classList.add('select-highlight');
+        }, 550);
+      });
+      servicesGrid.appendChild(card);
+    });
+
+    // Portfolio Projects with Lightbox
+    const projects = [
+      {
+        category: 'tentes',
+        title: 'Tente Événementielle Premium',
+        city: 'Rabat',
+        tag: 'Tentes & Bâches',
+        desc: 'Installation d’une tente caïdale et réception moderne avec toile imperméable anti-UV et finitions soignées pour un événement de grande envergure.',
+        img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        category: 'pergolas',
+        title: 'Terrasse Moderne & Pergola',
+        city: 'Marrakech',
+        tag: 'Pergolas',
+        desc: 'Pergola en aluminium thermolaqué avec toile rétractable sur mesure, offrant une protection solaire optimale pour une terrasse de villa.',
+        img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        category: 'stores',
+        title: 'Hôtel & Restaurant Panoramique',
+        city: 'Rabat',
+        tag: 'Stores',
+        desc: 'Fourniture et pose de stores extérieurs motorisés pour la terrasse d’un restaurant, alliant confort thermique et esthétique.',
+        img: 'https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        category: 'pergolas',
+        title: 'Résidence Privée — Espace Lounge',
+        city: 'Tanger',
+        tag: 'Pergolas',
+        desc: 'Conception d’un espace extérieur abrité toute l’année grâce à une pergola bioclimatique robuste adaptée aux vents côtiers.',
+        img: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        category: 'tentes',
+        title: 'Structure Événementielle sur Mesure',
+        city: 'Casablanca',
+        tag: 'Tentes & Bâches',
+        desc: 'Montage complet de tentes et bâches de protection sur mesure pour une réception professionnelle en plein air.',
+        img: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80'
+      },
+      {
+        category: 'stores',
+        title: 'Café Lounge — Façade & Terrasse',
+        city: 'Rabat',
+        tag: 'Stores',
+        desc: 'Installation de stores bannes haute résistance avec toile acrylique anti-UV pour valoriser la terrasse d’un café moderne.',
+        img: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80'
+      }
+    ];
+
+    let activeLightboxProject = null;
+    const portfolioGrid = document.getElementById('portfolio-grid');
+
+    function renderPortfolio(filter) {
+      portfolioGrid.innerHTML = '';
+      const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+      filtered.forEach(p => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = "portfolio-card text-left bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100 cursor-pointer group";
+        item.innerHTML = `
+          <div class="aspect-[4/3] bg-slate-100 overflow-hidden relative">
+            <img src="${p.img}" alt="${p.title}" onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f2964/ffffff?text=${encodeURIComponent(p.title)}';" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-navy-800/85 backdrop-blur-sm text-white text-xs font-semibold">${p.tag}</span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-navy-800 text-lg leading-snug">${p.title}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${p.city}</p>
+            </div>
+            <span class="text-orange-500 font-bold text-sm shrink-0">Voir →</span>
+          </div>
+        `;
+        item.addEventListener('click', () => {
+          activeLightboxProject = p;
+          document.getElementById('lightbox-img').src = p.img;
+          document.getElementById('lightbox-img').alt = p.title;
+          document.getElementById('lightbox-tag').textContent = p.tag;
+          document.getElementById('lightbox-city').textContent = p.city;
+          document.getElementById('lightbox-title').textContent = p.title;
+          document.getElementById('lightbox-desc').textContent = p.desc;
+          openModal('lightbox-modal');
+        });
+        portfolioGrid.appendChild(item);
+      });
+    }
+    renderPortfolio('all');
+
+    // Lightbox "Demander un devis similaire" button
+    document.getElementById('lightbox-devis-btn').addEventListener('click', () => {
+      closeModal('lightbox-modal');
+      if (activeLightboxProject) {
+        document.getElementById('confirmation-card').classList.add('hidden');
+        document.getElementById('quote-form').classList.remove('hidden');
+        const details = document.getElementById('input-details');
+        details.value = `Bonjour, je souhaite un devis similaire au projet "${activeLightboxProject.title}" (${activeLightboxProject.tag} - ${activeLightboxProject.city}).`;
+        scrollToDevis(false);
+        setTimeout(() => details.focus(), 600);
+      }
+    });
+
+    // Portfolio Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-navy-800', 'text-white');
+          b.classList.add('bg-slate-100', 'text-slate-700');
+        });
+        btn.classList.add('bg-navy-800', 'text-white');
+        btn.classList.remove('bg-slate-100', 'text-slate-700');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    // Quote Request Form Submission & Confirmation Card
+    let lastSummaryText = '';
+    document.getElementById('quote-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('input-name').value.trim();
+      const phone = document.getElementById('input-phone').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const city = document.getElementById('input-city').value.trim() || 'Non précisée';
+      const service = document.getElementById('service-select').value;
+      const details = document.getElementById('input-details').value.trim() || 'Aucun détail supplémentaire.';
+
+      const refNum = '#TK-' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('confirm-ref').textContent = refNum;
+      document.getElementById('confirm-summary').innerHTML = `
+        <div><strong class="text-navy-800">Nom :</strong> ${name}</div>
+        <div><strong class="text-navy-800">Téléphone :</strong> ${phone}</div>
+        <div><strong class="text-navy-800">Email :</strong> ${email}</div>
+        <div><strong class="text-navy-800">Ville :</strong> ${city}</div>
+        <div><strong class="text-navy-800">Service :</strong> ${service}</div>
+        <div><strong class="text-navy-800">Détails :</strong> ${details}</div>
+      `;
+
+      lastSummaryText = [
+        `Bonjour Tentes Kaidal Les Quatre Saisons,`,
+        `Je souhaite recevoir un devis gratuit :`,
+        ``,
+        `Référence : ${refNum}`,
+        `Nom : ${name}`,
+        `Téléphone : ${phone}`,
+        `Email : ${email}`,
+        `Ville : ${city}`,
+        `Service : ${service}`,
+        `Détails : ${details}`
+      ].join('\n');
+
+      // Populate both WhatsApp and Email buttons dynamically
+      document.getElementById('confirm-whatsapp-btn').href = buildWhatsAppUrl(lastSummaryText);
+
+      const subject = encodeURIComponent(`Demande de devis ${refNum} - ${service} (${name})`);
+      const body = encodeURIComponent(lastSummaryText);
+      document.getElementById('confirm-mailto-btn').href = `mailto:youneb20082011@gmail.com?subject=${subject}&body=${body}`;
+
+      document.getElementById('quote-form').classList.add('hidden');
+      document.getElementById('confirmation-card').classList.remove('hidden');
+      showToast(`Demande ${refNum} prête pour WhatsApp et Email !`);
+    });
+
+    // Copy summary button inside Confirmation Card
+    document.getElementById('confirm-copy-btn').addEventListener('click', function () {
+      copyText(lastSummaryText, 'Récapitulatif copié !');
+      const span = this.querySelector('span');
+      if (span) {
+        span.textContent = 'Copié !';
+        setTimeout(() => { span.textContent = 'Copier le récapitulatif'; }, 2000);
+      }
+    });
+
+    // Reset form ("Nouvelle demande")
+    document.getElementById('new-request-btn').addEventListener('click', () => {
+      document.getElementById('quote-form').reset();
+      document.getElementById('confirmation-card').classList.add('hidden');
+      document.getElementById('quote-form').classList.remove('hidden');
+      document.getElementById('input-name').focus();
+    });
+  </script>
+</body>
+</html>
